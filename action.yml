@@ -1,0 +1,50 @@
+name: "NEAR Contract Deploy"
+description: "Deploy a compiled WASM contract to NEAR from GitHub Actions."
+author: "gemini__on_near"
+branding:
+  icon: "upload-cloud"
+  color: "green"
+
+inputs:
+  network:
+    description: "NEAR network id (mainnet, testnet, or custom network id)"
+    required: true
+  account-id:
+    description: "Signer account that deploys the contract"
+    required: true
+  private-key:
+    description: "Signer private key in NEAR format (ed25519:...)"
+    required: true
+  contract-path:
+    description: "Path to compiled .wasm contract file"
+    required: true
+  rpc-url:
+    description: "Optional custom RPC URL override"
+    required: false
+  explorer-base-url:
+    description: "Optional explorer tx URL prefix (example: https://nearblocks.io/txns/)"
+    required: false
+  max-retries:
+    description: "Deploy retry attempts for transient RPC failures"
+    required: false
+    default: "2"
+  retry-delay-ms:
+    description: "Delay between retries in milliseconds"
+    required: false
+    default: "1200"
+
+outputs:
+  tx-hash:
+    description: "Submitted NEAR transaction hash"
+  block-hash:
+    description: "Block hash where deploy transaction landed"
+  explorer-url:
+    description: "Explorer link for the deploy transaction"
+  network:
+    description: "Resolved network id used for deployment"
+  account-id:
+    description: "Account used to sign deployment"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

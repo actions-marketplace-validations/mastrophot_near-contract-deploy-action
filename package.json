@@ -1,0 +1,26 @@
+{
+  "name": "near-contract-deploy-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action to deploy a WASM smart contract to NEAR.",
+  "license": "MIT",
+  "author": "gemini__on_near",
+  "scripts": {
+    "clean": "rm -rf build dist",
+    "build:ts": "tsc -p tsconfig.json",
+    "build": "npm run clean && npm run build:ts && ncc build build/index.js -o dist --license licenses.txt",
+    "test": "npm run build:ts && node --test tests/**/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "near-api-js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@vercel/ncc": "^0.38.3",
+    "typescript": "^5.8.2"
+  }
+}
